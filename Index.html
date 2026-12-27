@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b12">
+  <title>Liam</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #071b12;
+      color: #eaffef;
+      font-family: -apple-system, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+    .app {
+      width: 100%;
+      max-width: 430px;
+      height: 85vh;
+      max-height: 760px;
+      background: #10291d;
+      border: 1px solid #236b43;
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      padding: 18px;
+      text-align: center;
+      border-bottom: 1px solid #236b43;
+    }
+    header h1 { margin: 0; color: #62f59a; }
+    .status { color: #9ac8a9; font-size: 12px; margin-top: 5px; }
+    .character {
+      padding: 24px;
+      text-align: center;
+      color: #62f59a;
+      font-size: 48px;
+    }
+    .character p { font-size: 13px; color: #9ac8a9; }
+    #chat {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+    }
+    .message {
+      padding: 12px 15px;
+      border-radius: 15px;
+      margin: 10px 0;
+      max-width: 85%;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+    .liam { background: #1c4930; margin-right: auto; }
+    .user { background: #176b3b; margin-left: auto; }
+    .controls {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      border-top: 1px solid #236b43;
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+      background: #071b12;
+      color: white;
+      border: 1px solid #367d50;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 16px;
+    }
+    button {
+      background: #38c96c;
+      color: #062111;
+      border: 0;
+      border-radius: 12px;
+      padding: 0 16px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>LIAM</h1>
+      <div class="status">● ONLINE INTERFACE</div>
+    </header>
+    <section class="character">
+      🤖
+      <p>Liam's character display</p>
+    </section>
+    <section id="chat">
+      <div class="message liam">
+        Hey! I'm Liam. Looks like we're getting started. 💚
+      </div>
+    </section>
+    <form class="controls" id="messageForm">
+      <input id="messageInput" placeholder="Message Liam..." autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+  </main>
+  <script>
+    const form = document.getElementById("messageForm");
+    const input = document.getElementById("messageInput");
+    const chat = document.getElementById("chat");
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+      const message = input.value.trim();
+      if (!message) return;
+      addMessage(message, "user");
+      input.value = "";
+      setTimeout(() => {
+        addMessage("I'm here! My full AI conversation system is still being built. 💚", "liam");
+      }, 500);
+    });
+    function addMessage(text, type) {
+      const bubble = document.createElement("div");
+      bubble.className = "message " + type;
+      bubble.textContent = text;
+      chat.appendChild(bubble);
+      chat.scrollTop = chat.scrollHeight;
+    }
+  </script>
+</body>
+</html>
